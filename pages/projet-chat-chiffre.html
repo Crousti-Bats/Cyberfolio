@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070914">
+    <meta name="description" content="Chat chiffré en Python : messagerie client-serveur temps réel avec chiffrement implémenté from scratch.">
+
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <title>Chat chiffré en Python</title>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+    <nav class="container nav" aria-label="Navigation principale">
+        <a class="brand" href="../index.html">
+            <img src="../assets/img/logo.png" alt="" width="32" height="32">
+            <span>Cyber Student</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets">Retour</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="contenu">
+    <section class="section project-hero">
+        <div class="container narrow">
+            <a class="back-link" href="../index.html#projets">← Retour aux projets</a>
+            <p class="eyebrow">Projet</p>
+            <h1 class="page-title">Chat chiffré en Python</h1>
+            <p class="lead">Alpachat : messagerie chiffrée de bout en bout entre deux clients, avec échange de clés Diffie-Hellman, chiffrement par blocs inspiré d'AES et contrôle d'intégrité HMAC, implémentés from scratch.</p>
+            <ul class="tags">
+                <li class="tag">Python</li>
+                <li class="tag">Sockets TCP</li>
+                <li class="tag">Diffie-Hellman</li>
+                <li class="tag">AES (inspiré)</li>
+                <li class="tag">HMAC-SHA256</li>
+                <li class="tag">CustomTkinter</li>
+            </ul>
+            <p class="meta meta--plain">Cryptographie appliquée · 12 h de TP</p>
+        </div>
+    </section>
+
+    <section class="section section--tight">
+        <div class="container narrow dossier">
+            <div class="card block">
+                <h2 class="sub-title">Contexte</h2>
+                <p>Une startup veut déployer une messagerie interne sécurisée : les messages ne doivent jamais être lisibles par un tiers, même si le trafic réseau est intercepté.</p>
+                <p><strong>Contrainte :</strong> aucune bibliothèque cryptographique tierce (PyCryptodome, cryptography…). Les algorithmes sont implémentés à partir de leurs spécifications mathématiques.</p>
+                <dl class="id-data">
+                    <dt>Cours</dt>
+                    <dd>Cryptographie appliquée</dd>
+                    <dt>Format</dt>
+                    <dd>Projet en équipe de 2 à 3</dd>
+                    <dt>Durée</dt>
+                    <dd>12 heures de travaux pratiques</dd>
+                </dl>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Questions de conception</h2>
+                <ul class="list">
+                    <li>Quel(s) algorithme(s) choisir : symétrique, asymétrique ou hybride ?</li>
+                    <li>Comment échanger la clé de façon sécurisée entre les deux parties ?</li>
+                    <li>Comment garantir l'intégrité des messages (hachage, signature) ?</li>
+                    <li>Quelles failles reste-t-il dans l'implémentation ?</li>
+                </ul>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Démarche</h2>
+                <ol class="steps">
+                    <li>
+                        <span class="step-title">Analyse et protocole</span>
+                        <p>Exigences de confidentialité, d'intégrité et d'authenticité, choix justifié des algorithmes, format des messages et séquence de connexion. La phase d'échange de clés est distinguée de la phase d'échange de messages.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Module de chiffrement</span>
+                        <p>Algorithme de chiffrement, génération et gestion des clés, fonction de hachage pour l'intégrité, testés indépendamment du réseau.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Communication réseau</span>
+                        <p>Serveur TCP multi-clients avec <code>socket</code> et <code>threading</code>, client TCP et format de trame, d'abord sans chiffrement.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Intégration</span>
+                        <p>Handshake d'échange de clé à la connexion, chiffrement dans le flux d'envoi et de réception, vérification d'intégrité à chaque message.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Tests</span>
+                        <p>En localhost puis entre deux machines, vérification qu'un message intercepté est illisible (Wireshark), cas limites : messages longs, caractères spéciaux, déconnexion brutale.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Analyse des failles</span>
+                        <p>Force brute, rejeu, man-in-the-middle, robustesse de l'échange de clés, et pistes d'amélioration (Diffie-Hellman, signature numérique, IV aléatoire).</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Notre réalisation</h2>
+                <p>Le serveur n'est qu'un <strong>relais</strong> : il transmet des paquets opaques et ne voit jamais le contenu des messages. Tout le chiffrement se fait côté client.</p>
+                <ol class="steps">
+                    <li>
+                        <span class="step-title">Échange Diffie-Hellman</span>
+                        <p>À la connexion, chaque client génère une clé privée et envoie sa clé publique <code>g^a mod p</code> via le relais. Les deux calculent le même secret partagé sans jamais le transmettre.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Dérivation des clés</span>
+                        <p>Le secret est haché avec SHA-256 pour produire 64 octets, découpés en quatre matrices-clés 4×4.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Chiffrement par blocs</span>
+                        <p>Blocs de 16 octets passés par SubBytes (S-Box AES), ShiftRows, MixColumns dans GF(2<sup>8</sup>), puis XOR avec la clé et un IV aléatoire de 16 octets généré à chaque message.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Intégrité HMAC-SHA256</span>
+                        <p>Chaque paquet est signé. Le destinataire vérifie le HMAC <strong>avant</strong> de déchiffrer, et coupe la connexion en cas d'écart.</p>
+                    </li>
+                </ol>
+                <p>Architecture : <code>serveur.py</code> (relais TCP), <code>client.py</code> (connexion et thread de réception), <code>interface.py</code> (interface CustomTkinter), <code>crypto.py</code> (primitives cryptographiques) et <code>keygen.py</code> (dérivation des clés).</p>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Limites identifiées</h2>
+                <p>Ce projet est un exercice pédagogique, pas un outil de communication confidentielle. Ses principales faiblesses :</p>
+                <ul class="list">
+                    <li><strong>Nombre premier trop petit</strong> (<code>p = 967</code>) : le Diffie-Hellman se casse par force brute en moins d'une milliseconde.</li>
+                    <li><strong>Blocs non chaînés</strong> : deux blocs clairs identiques dans un même message donnent le même bloc chiffré.</li>
+                    <li><strong>Générateur non cryptographique</strong> (<code>random</code>) pour la clé privée, potentiellement prédictible.</li>
+                    <li><strong>Pas d'authentification des pairs</strong> : sans signature des clés publiques, un relais malveillant pourrait mener une attaque de l'homme du milieu.</li>
+                    <li><strong>Robustesse</strong> : interface mise à jour depuis un thread secondaire, et pas de reconnexion possible après une déconnexion.</li>
+                </ul>
+                <a class="btn btn-ghost" href="https://github.com/Crousti-Bats/Projet-Cryptographie" target="_blank" rel="noopener noreferrer">Voir le dépôt GitHub →</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-name">Axel Girard · Cyberfolio</p>
+        <ul class="footer-links">
+            <li>
+                <a href="../assets/cv/axel-girard-cv.pdf" download>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    CV
+                </a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/axel-girard-8a5546387" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="10" width="2.4" height="7.5" fill="currentColor"/><circle cx="7.7" cy="7.2" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3.1 1.2 3.1 3.6v4.1h-2.4v-3.7c0-1.1-.5-1.8-1.5-1.8s-1.7.7-1.7 1.8v3.7h-2.4z" fill="currentColor"/></svg>
+                    LinkedIn
+                </a>
+            </li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>
