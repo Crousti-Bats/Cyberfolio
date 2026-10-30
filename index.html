@@ -3,74 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Seul reveal.js est autorisé ; aucune connexion réseau depuis cette page -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070914">
     <meta name="description" content="Portfolio d'Axel Girard : Projets en Cybersécurité et Développement. Étudiant à Guardia Cybersecurity School.">
-    
-    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-    <link rel="icon" href="images/favicon.png" type="image/png">
-    <link rel="stylesheet" href="css/style-Axel.css"> 
+
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Sans defer : masque les éléments à révéler avant le premier rendu (pas de clignotement) -->
+    <script src="assets/js/reveal.js"></script>
 
     <title>Axel Girard - Cyberfolio</title>
 </head>
 
 <body>
-<header id="accueil">
-    <nav class="navigation">
-        <div class="logo">
-            <h2 class="nom">Cyber Student</h2>
-        </div>
-        <ul class="liens">
-            <li><a href="#accueil" class="lien">Accueil</a></li>
-            <li><a href="#ancre" class="lien">Compétences</a></li> 
-            <li><a href="#projets" class="lien">Projets</a></li>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+    <nav class="container nav" aria-label="Navigation principale">
+        <a class="brand" href="#accueil">
+            <img src="assets/img/logo.png" alt="" width="32" height="32">
+            <span>Cyber Student</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#projets">Projets</a></li>
         </ul>
     </nav>
 </header>
 
-<main>
-    <section class="intro">
-        <h1 class="titre-principal">Axel Girard</h1>
-        <p class="sous-titre">Cybersécurité et Développement : Construire un avenir numérique sécurisé.</p>
-        <a href="#projets" class="btn-action">Découvrir mon travail</a>
-    </section>
+<main id="contenu">
+    <section id="accueil" class="section hero">
+        <div class="container id-grid">
+            <figure class="scan frame">
+                <img src="assets/img/axel-girard.jpg" alt="Portrait d'Axel Girard" width="640" height="960">
+                <span class="scan-line" aria-hidden="true"></span>            </figure>
 
-    <span id="ancre" class="triche"></span>
-    
-    <section id="competences" class="a-propos">
-        <h2 class="titre-section">Mon Profil & Compétences</h2>
-        <div class="carte-profil">
-            <p>
-                Actuellement en première année de formation en informatique à <a href="https://guardia.school/" target="_blank" class="guardia">Guardia Cybersecurity School</a>, je me passionne pour la <strong>Cybersécurité</strong>.
-                Ce portfolio reflète mes premières expériences et ma motivation à acquérir des compétences solides en programmation et en sécurisation des systèmes.
-            </p>
-            <div class="comp-liste">
-                <h3>Compétences :</h3>
-                <ul id="liste-competences">
-                    <p>Chargement des compétences...</p>
-                </ul>
+            <div class="id-body">
+                <p class="eyebrow"><span class="led" aria-hidden="true"></span>Cyber Student</p>
+                <h1 class="hero-title">Axel Girard</h1>
+                <p class="lead">Cybersécurité et Développement : Construire un avenir numérique sécurisé.</p>
+
+                <dl class="id-data">
+                    <dt>Statut</dt>
+                    <dd>Étudiant · 1<sup>re</sup> année</dd>
+                    <dt>Formation</dt>
+                    <dd><a href="https://guardia.school/" target="_blank" rel="noopener noreferrer">Guardia Cybersecurity School</a></dd>
+                    <dt>Spécialité</dt>
+                    <dd>Cybersécurité</dd>
+                </dl>
+
+                <div class="report">
+                    <h2 class="label">Mon Profil</h2>
+                    <p>
+                        Actuellement en première année de formation en informatique à <a href="https://guardia.school/" target="_blank" rel="noopener noreferrer">Guardia Cybersecurity School</a>, je me passionne pour la <strong>Cybersécurité</strong>.
+                        Ce portfolio reflète mes premières expériences et ma motivation à acquérir des compétences solides en programmation et en sécurisation des systèmes.
+                    </p>
+                </div>
+
+                <div class="actions">
+                    <a href="#projets" class="btn btn-primary">Découvrir mon travail</a>
+                    <a href="assets/cv/axel-girard-cv.pdf" class="btn btn-ghost" download>Mon CV</a>
+                </div>
             </div>
         </div>
     </section>
-    
-    <section id="projets" class="projets">
-        <h2 class="titre-section">Mes Projets</h2>
-        <div id="projets-conteneur" class="projets-conteneur">
-            <p>Chargement des projets...</p>
+
+    <section id="competences" class="section">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Analyse · 9 compétences détectées</p>
+                <h2 class="section-title">Compétences</h2>
+            </header>
+
+            <ul class="skills" data-reveal>
+                <li class="skill frame">
+                    <span class="skill-cat">Programmation</span>
+                    <span class="skill-name">Python</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Développement backend et scripts</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Frontend</span>
+                    <span class="skill-name">HTML/CSS</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Création de pages web responsives</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Base de données</span>
+                    <span class="skill-name">MySQL</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Gestion de bases de données</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Outils</span>
+                    <span class="skill-name">GitHub</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Gestion de versions</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Administration système</span>
+                    <span class="skill-name">Active Directory</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Gestion des utilisateurs, GPO, droits, OU</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Administration réseau</span>
+                    <span class="skill-name">DNS</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Configuration zones, enregistrements, résolution</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Administration réseau</span>
+                    <span class="skill-name">DHCP</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Réservations, options</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Administration système</span>
+                    <span class="skill-name">Linux Administration</span>
+                    <span class="skill-level"><span class="meter meter--1" aria-hidden="true"><i></i><i></i><i></i></span>Débutant</span>
+                    <p class="skill-desc">Installation, configuration, et gestion des serveurs Linux (AlmaLinux/Ubuntu)</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Cybersécurité</span>
+                    <span class="skill-name">Sécurité Réseau</span>
+                    <span class="skill-level"><span class="meter meter--1" aria-hidden="true"><i></i><i></i><i></i></span>Débutant</span>
+                    <p class="skill-desc">Analyse des vulnérabilités, déploiement SIEM (Wazuh), filtrage Proxy SSL</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="projets" class="section">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Réalisations · 2 dossiers</p>
+                <h2 class="section-title">Mes Projets</h2>
+            </header>
+
+            <div class="projects" data-reveal>
+                <article class="project frame">
+                    <p class="label">Dossier 01</p>
+                    <h3 class="project-title"><a href="pages/projet-cyberfolio.html">Cyberfolio</a></h3>
+                    <p class="project-desc">Conception et développement de mon portfolio professionnel pour présenter mes compétences techniques et mes projets réalisés.</p>
+                    <div>
+                        <p class="label">Technologies :</p>
+                        <ul class="tags">
+                            <li class="tag">HTML/CSS</li>
+                            <li class="tag">MySQL</li>
+                            <li class="tag">GitHub</li>
+                        </ul>
+                    </div>
+                    <p class="meta">
+                        <span>Du <time datetime="2025-11-17">17/11/2025</time> au <time datetime="2025-12-05">05/12/2025</time></span>
+                        <span class="project-cta" aria-hidden="true">Ouvrir le dossier →</span>
+                    </p>
+                </article>
+
+                <article class="project frame">
+                    <p class="label">Dossier 02</p>
+                    <h3 class="project-title"><a href="pages/projet-isr.html">Techniques de sécurisation ISR</a></h3>
+                    <p class="project-desc">Sécurisation d'une infrastructure réseau. Le projet inclut l'analyse de failles réseau, la configuration d'un réseau sécurisé, le filtrage de trafic, le déploiement d'une solution de supervision SIEM (Wazuh), et l'installation d'un proxy SSL.</p>
+                    <div>
+                        <p class="label">Technologies :</p>
+                        <ul class="tags">
+                            <li class="tag">Active Directory</li>
+                            <li class="tag">DNS</li>
+                            <li class="tag">DHCP</li>
+                            <li class="tag">Linux Administration</li>
+                            <li class="tag">Sécurité Réseau</li>
+                        </ul>
+                    </div>
+                    <p class="meta">
+                        <span>Du <time datetime="2025-10-27">27/10/2025</time> au <time datetime="2025-11-06">06/11/2025</time></span>
+                        <span class="project-cta" aria-hidden="true">Ouvrir le dossier →</span>
+                    </p>
+                </article>
+            </div>
         </div>
     </section>
 </main>
 
-<footer>
-    <a href="images/Girard axel.pdf" class="lien" download>
-        <img src="images/IconeCV.png" alt="icone de cv" width="30" height="30">
-    </a>
-    <a href="https://www.linkedin.com/in/axel-girard-8a5546387" target="_blank" class="lien">
-        <img src="images/Linkedin.png" alt="Icone de Linkedin" width="30" height="30">
-    </a>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-name">Axel Girard · Cyberfolio</p>
+        <ul class="footer-links">
+            <li>
+                <a href="assets/cv/axel-girard-cv.pdf" download>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    CV
+                </a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/axel-girard-8a5546387" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="10" width="2.4" height="7.5" fill="currentColor"/><circle cx="7.7" cy="7.2" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3.1 1.2 3.1 3.6v4.1h-2.4v-3.7c0-1.1-.5-1.8-1.5-1.8s-1.7.7-1.7 1.8v3.7h-2.4z" fill="currentColor"/></svg>
+                    LinkedIn
+                </a>
+            </li>
+        </ul>
+    </div>
 </footer>
-
-<script src="js/portfolio.js"></script>
 </body>
 </html>
-
-
-
