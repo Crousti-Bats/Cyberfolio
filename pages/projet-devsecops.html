@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070914">
+    <meta name="description" content="API Python et démarche DevSecOps : API REST CRUD, Git, Docker et pipeline CI/CD avec contrôles qualité et sécurité.">
+
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <title>API Python &amp; DevSecOps</title>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+    <nav class="container nav" aria-label="Navigation principale">
+        <a class="brand" href="../index.html">
+            <img src="../assets/img/logo.png" alt="" width="32" height="32">
+            <span>Cyber Student</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets">Retour</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="contenu">
+    <section class="section project-hero">
+        <div class="container narrow">
+            <a class="back-link" href="../index.html#projets">← Retour aux projets</a>
+            <p class="eyebrow">Projet</p>
+            <h1 class="page-title">API Python &amp; DevSecOps</h1>
+            <p class="lead">« La Taverne du Dragon » : une API REST de gestion de quêtes en Python, conteneurisée avec Docker et livrée par un pipeline CI/CD intégrant des contrôles de qualité et de sécurité.</p>
+            <ul class="tags">
+                <li class="tag">Python</li>
+                <li class="tag">FastAPI</li>
+                <li class="tag">Docker</li>
+                <li class="tag">GitHub Actions</li>
+                <li class="tag">Bandit</li>
+                <li class="tag">pip-audit</li>
+                <li class="tag">Trivy</li>
+            </ul>
+            <p class="meta meta--plain">Du <time datetime="2025-12-08">08/12/2025</time> au <time datetime="2026-01-08">08/01/2026</time></p>
+        </div>
+    </section>
+
+    <section class="section section--tight">
+        <div class="container narrow dossier">
+            <div class="card block">
+                <h2 class="sub-title">Contexte</h2>
+                <p>Ce projet prolonge le Cyberfolio : après avoir construit un portfolio web, il s'agit de découvrir le cycle de vie complet d'une application, en suivant la boucle <strong>DEV → OPS → SEC</strong>. Le projet final consiste à concevoir une API REST de type CRUD en Python et à lui appliquer chaque étape d'une démarche DevSecOps.</p>
+                <p>L'accent est mis sur la compréhension des concepts et la capacité à expliquer ses choix, plutôt que sur une infrastructure de niveau professionnel.</p>
+                <dl class="id-data">
+                    <dt>Module</dt>
+                    <dd>Programmation algorithmique sécurisée (UE DevSecOps)</dd>
+                    <dt>Format</dt>
+                    <dd>Projet en équipe de 3</dd>
+                    <dt>Durée</dt>
+                    <dd>3 semaines</dd>
+                </dl>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Déroulé</h2>
+                <ol class="steps">
+                    <li>
+                        <span class="step-title">Semaine 1 · Dev</span>
+                        <p>Prise en main de Python, des API et des formats JSON/YAML (consommation de l'API Have I Been Pwned), construction progressive du code et versionnement avec Git/GitHub.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Semaine 2 · Ops</span>
+                        <p>Conteneurs (monolithe, VM ou conteneur ?), navigation Linux dans un conteneur, Dockerfile et Docker Compose, puis automatisation du build, des tests et du déploiement en CI/CD.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Semaine 3 · Sec</span>
+                        <p>Mise en évidence des vulnérabilités du code et des déploiements (OWASP Top 10), sécurité dans la CI/CD (SAST, SCA, DAST), secure coding, hachage et salage des secrets, et CTF sur l'évasion de conteneur Docker.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Soutenance</span>
+                        <p>Bilan du projet, démonstration et retour sur les difficultés rencontrées.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Notre réalisation : « La Taverne du Dragon »</h2>
+                <p>Parmi les sujets proposés, nous avons choisi le <strong>gestionnaire de quêtes</strong> : une API REST dans un univers de jeu de rôle, où un tavernier publie des contrats que les aventuriers acceptent puis accomplissent.</p>
+                <ul class="list">
+                    <li><strong>API FastAPI</strong> servie par Uvicorn, avec un modèle de données validé par Pydantic (nom, description, récompense, statut).</li>
+                    <li><strong>Routes CRUD</strong> : <code>GET /quests</code>, <code>POST /quests</code>, <code>PUT /quests/{id}</code> et <code>DELETE /quests/{id}</code>.</li>
+                    <li><strong>Règles de gestion</strong> : le <code>PUT</code> fait avancer la quête de « disponible » à « en cours » puis « terminée ». Une quête terminée ne peut plus évoluer (erreur 400), et une quête inconnue renvoie une erreur 404.</li>
+                    <li><strong>Interface web</strong> en HTML, CSS et JavaScript : accueil de la taverne, tableau des contrats et formulaire pour poster une quête.</li>
+                    <li><strong>Surface réduite</strong> : documentation Swagger désactivée et CORS limité à l'origine locale.</li>
+                </ul>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Conteneur et pipeline CI/CD</h2>
+                <ul class="list">
+                    <li><strong>Docker</strong> : image basée sur <code>python:3.12-slim</code>, exécutée par un <strong>utilisateur non-root</strong>, exposée sur le port 5678.</li>
+                    <li><strong>Qualité</strong> : lint du code avec Ruff.</li>
+                    <li><strong>SAST</strong> : analyse statique du code avec Bandit.</li>
+                    <li><strong>SCA</strong> : audit des dépendances avec pip-audit, versions des outils figées.</li>
+                    <li><strong>Scan d'image</strong> : l'image est construite localement puis analysée par Trivy. Le pipeline échoue si une vulnérabilité corrigeable est détectée.</li>
+                    <li><strong>Publication</strong> : push sur Docker Hub (tags <code>latest</code> et SHA du commit) uniquement hors pull request et si toutes les étapes réussissent. Les identifiants sont stockés dans les secrets GitHub.</li>
+                </ul>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Problèmes rencontrés</h2>
+                <ol class="steps">
+                    <li>
+                        <span class="step-title">Dépendances en CI</span>
+                        <p>Erreurs d'installation et incompatibilités de version Python dans GitHub Actions, résolues en fixant la version de Python et des outils.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Faux positifs</span>
+                        <p>Bandit signalait les <code>assert</code> des tests pytest comme des failles. Le fichier de tests est exclu de l'analyse statique.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Docker</span>
+                        <p>Problèmes de permissions et de chemins lors du build, réglés en attribuant les fichiers à l'utilisateur non-root et en corrigeant les chemins vers les templates.</p>
+                    </li>
+                </ol>
+                <p><strong>Pistes pour la suite :</strong> image Alpine pour réduire la surface d'attaque, validation stricte des entrées du formulaire, en-têtes de sécurité HTTP et limitation du débit des requêtes.</p>
+                <a class="btn btn-ghost" href="https://github.com/Martz18/DevSecOps-2" target="_blank" rel="noopener noreferrer">Voir le dépôt GitHub →</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-name">Axel Girard · Cyberfolio</p>
+        <ul class="footer-links">
+            <li>
+                <a href="../assets/cv/axel-girard-cv.pdf" download>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    CV
+                </a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/axel-girard-8a5546387" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="10" width="2.4" height="7.5" fill="currentColor"/><circle cx="7.7" cy="7.2" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3.1 1.2 3.1 3.6v4.1h-2.4v-3.7c0-1.1-.5-1.8-1.5-1.8s-1.7.7-1.7 1.8v3.7h-2.4z" fill="currentColor"/></svg>
+                    LinkedIn
+                </a>
+            </li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>
