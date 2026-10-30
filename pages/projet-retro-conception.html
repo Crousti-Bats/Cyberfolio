@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070914">
+    <meta name="description" content="Rétro-conception électronique : protocoles embarqués, système RFID chiffré relié à une API et audit d'un objet connecté.">
+
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <title>Rétro-conception électronique</title>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+    <nav class="container nav" aria-label="Navigation principale">
+        <a class="brand" href="../index.html">
+            <img src="../assets/img/logo.png" alt="" width="32" height="32">
+            <span>Cyber Student</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets">Retour</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="contenu">
+    <section class="section project-hero">
+        <div class="container narrow">
+            <a class="back-link" href="../index.html#projets">← Retour aux projets</a>
+            <p class="eyebrow">Projet</p>
+            <h1 class="page-title">Rétro-conception électronique</h1>
+            <p class="lead">Initiation au reverse engineering matériel : protocoles embarqués, système RFID chiffré relié à une API, puis audit de sécurité d'un objet connecté.</p>
+            <ul class="tags">
+                <li class="tag">Arduino</li>
+                <li class="tag">RFID RC522</li>
+                <li class="tag">UART / I2C / SPI</li>
+                <li class="tag">API REST</li>
+                <li class="tag">Chiffrement</li>
+                <li class="tag">IoT</li>
+            </ul>
+            <p class="meta meta--plain">Du <time datetime="2026-03-25">25/03/2026</time> au <time datetime="2026-04-10">10/04/2026</time></p>
+        </div>
+    </section>
+
+    <section class="section section--tight">
+        <div class="container narrow dossier">
+            <div class="card block">
+                <h2 class="sub-title">Contexte</h2>
+                <p>Trois semaines, trois projets indépendants et progressifs : partir de l'observation pure d'un circuit pour aller jusqu'à la conception d'un système sécurisé, puis à l'audit d'un objet connecté réel.</p>
+                <dl class="id-data">
+                    <dt>Module</dt>
+                    <dd>Techniques de rétro-conception électronique (UE Reverse engineering)</dd>
+                    <dt>Format</dt>
+                    <dd>Projet en équipe de 4</dd>
+                    <dt>Durée</dt>
+                    <dd>3 semaines</dd>
+                </dl>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Déroulé</h2>
+                <ol class="steps">
+                    <li>
+                        <span class="step-title">Semaine 1 · TP fondamentaux</span>
+                        <p>Identification de composants, lecture de datasheets, mesures au multimètre et à l'oscilloscope, initiation aux protocoles de communication embarqués (UART, I2C, SPI).</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Semaine 2 · RFID, API et chiffrement</span>
+                        <p>Un module RFID RC522 relié à une carte Arduino ou Raspberry Pi lit l'UID d'un badge et l'envoie à une API REST, après application d'un chiffrement sur les données transmises (César, XOR ou AES simplifié). Rendu : rapport et présentation orale de 10 minutes.</p>
+                    </li>
+                    <li>
+                        <span class="step-title">Semaine 3 · Analyse d'un objet connecté</span>
+                        <p>Audit matériel d'un objet IoT réel : identification des composants internes, reconstitution de l'architecture, observation des communications (bus, protocoles sans fil) et évaluation de la surface d'attaque. Rendu : rapport et présentation orale de 15 minutes.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Objectifs</h2>
+                <ul class="list">
+                    <li>Identifier les principaux composants électroniques permettant de réaliser des opérations sécurisées.</li>
+                    <li>Définir les concepts de base de la cryptographie symétrique.</li>
+                    <li>Comparer différentes architectures de sécurisation électronique.</li>
+                    <li>Programmer des dispositifs électroniques sous Arduino.</li>
+                    <li>Créer un système de chiffrement et de déchiffrement basé sur une clé RFID.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-name">Axel Girard · Cyberfolio</p>
+        <ul class="footer-links">
+            <li>
+                <a href="../assets/cv/axel-girard-cv.pdf" download>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    CV
+                </a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/axel-girard-8a5546387" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="10" width="2.4" height="7.5" fill="currentColor"/><circle cx="7.7" cy="7.2" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3.1 1.2 3.1 3.6v4.1h-2.4v-3.7c0-1.1-.5-1.8-1.5-1.8s-1.7.7-1.7 1.8v3.7h-2.4z" fill="currentColor"/></svg>
+                    LinkedIn
+                </a>
+            </li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>
