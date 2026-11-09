@@ -423,8 +423,20 @@ p {
     overflow: hidden;
 }
 
+/* --- Cadrage du portrait : modifie ces 3 valeurs --- */
+.scan {
+    --portrait-ratio: 2 / 3;      /* forme du cadre : 2/3 = original, 3/4, 4/5, 1/1 = carré */
+    --portrait-position: 50% 50%; /* point visé : X% Y% (0% 0% = haut-gauche, 50% 20% = centré, plutôt en haut) */
+    --portrait-zoom: 1.5;           /* zoom : 1 = aucun, 1.2 = +20 % */
+}
+
 .scan img {
     width: 100%;
+    aspect-ratio: var(--portrait-ratio);
+    object-fit: cover;
+    object-position: var(--portrait-position);
+    transform: scale(var(--portrait-zoom));
+    transform-origin: var(--portrait-position);
 }
 
 .scan-line {
