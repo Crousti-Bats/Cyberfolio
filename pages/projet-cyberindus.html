@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070914">
+    <meta name="description" content="Cybersécurité industrielle : schéma d'architecture d'une cellule de production connectée, analyse des flux de télémaintenance et des comptes à risque, avis go sous conditions.">
+
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <title>Cybersécurité industrielle : projet M7</title>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+    <nav class="container nav" aria-label="Navigation principale">
+        <a class="brand" href="../index.html">
+            <img src="../assets/img/logo.png" alt="" width="32" height="32">
+            <span>Cyber Student</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets">Retour</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="contenu">
+    <section class="section project-hero">
+        <div class="container narrow">
+            <a class="back-link" href="../index.html#projets">← Retour aux projets</a>
+            <p class="eyebrow">Projet</p>
+            <h1 class="page-title">Cybersécurité industrielle : projet M7</h1>
+            <p class="lead">Étude de sécurité d'une nouvelle cellule de production connectée : cartographie des flux entre l'atelier, l'informatique et le cloud, analyse des comptes à risque et avis argumenté sur la mise en service.</p>
+            <ul class="tags">
+                <li class="tag">OT / IIoT</li>
+                <li class="tag">Architecture réseau</li>
+                <li class="tag">Analyse de risques</li>
+                <li class="tag">Bastion / DMZ</li>
+                <li class="tag">Moindre privilège</li>
+            </ul>
+            <p class="meta meta--plain">Du <time datetime="2026-10-05">05/10/2026</time> au <time datetime="2026-10-09">09/10/2026</time></p>
+        </div>
+    </section>
+
+    <section class="section section--tight">
+        <div class="container narrow dossier">
+            <div class="card block">
+                <h2 class="sub-title">Contexte</h2>
+                <p>Cas d'étude fictif : l'industriel NOVALYS installe une nouvelle cellule de production, M7. Il veut <strong>envoyer les données des machines à une IA dans le cloud</strong> pour prévoir les pannes, et <strong>laisser le fournisseur se connecter à distance</strong> pour faire du diagnostic.</p>
+                <p>Avant de dire oui, il faut distinguer clairement ce qui est prouvé, ce qui est seulement promis, et ce qu'on ne sait pas encore.</p>
+                <dl class="id-data">
+                    <dt>Module</dt>
+                    <dd>Introduction à la cybersécurité industrielle</dd>
+                    <dt>Format</dt>
+                    <dd>Projet en équipe, pédagogie par projet (fiches de séance, soutenance)</dd>
+                    <dt>Durée</dt>
+                    <dd>1 semaine</dd>
+                </dl>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Schéma d'architecture</h2>
+                <p>Le schéma représente le projet visé à une date donnée, uniquement à partir des pièces du dossier. Chaque flux porte un statut : <strong>observé</strong> pendant les essais, <strong>prévu</strong> mais pas encore validé, <strong>déclaré</strong> par un fournisseur sans preuve, <strong>hypothèse</strong> de l'équipe ou <strong>inconnu</strong>.</p>
+                <figure class="figure">
+                    <a href="../assets/img/architecture-m7.png"><img src="../assets/img/architecture-m7.png" alt="Schéma d'architecture du projet M7 : cellule OT, automate de sécurité, passerelle IIoT, IT, pare-feu industriel, bastion en DMZ et services externes, avec les flux F01 à F10 et leur statut." width="1920" height="1080"></a>
+                    <figcaption>Projet cible M7, situation au 5 octobre 2026. Cliquer pour agrandir.</figcaption>
+                </figure>
+                <ul class="list">
+                    <li><strong>Cellule OT</strong> : capteurs, automate (PLC), robots et écran opérateur, plus l'automate de sécurité qui gère les arrêts d'urgence.</li>
+                    <li><strong>IIoT</strong> : une passerelle collecte les mesures et les envoie vers l'IA du fournisseur dans le cloud.</li>
+                    <li><strong>Pare-feu industriel</strong> entre l'IT, la DMZ, la production et l'extérieur, et un <strong>bastion en DMZ</strong> par lequel doit passer toute intervention à distance.</li>
+                </ul>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Le point chaud : la télémaintenance</h2>
+                <p>Le fournisseur affirme qu'« aucun port entrant » n'est nécessaire : c'est le bastion qui ouvre lui-même une connexion sortante vers le portail de télémaintenance. C'est vrai techniquement, mais <strong>la session du technicien redescend vers l'usine à l'intérieur de cette connexion sortante</strong>. La connexion sort, l'intervention entre.</p>
+                <p>Trois incertitudes majeures ont été relevées, chacune avec son destinataire :</p>
+                <ul class="list">
+                    <li><strong>A · Session du technicien</strong> : jusqu'où elle peut aller, avec quels comptes, et si ses actions sont tracées (seules l'ouverture et la fermeture le sont).</li>
+                    <li><strong>B · Pare-feu</strong> : les règles prévues pour M7 n'ont pas été fournies.</li>
+                    <li><strong>C · Automate de sécurité</strong> : il arrête bien les machines, mais son isolement côté cyber n'est pas démontré.</li>
+                </ul>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Analyse des comptes</h2>
+                <ul class="list">
+                    <li><strong>Compte de support partagé</strong> entre tous les techniciens, avec l'enregistrement des actions désactivé : impossible de savoir qui a fait quoi, et un attaquant pourrait modifier les réglages des machines sans laisser de trace. <strong>Contrôle proposé</strong> : un compte nominatif par technicien.</li>
+                    <li><strong>Compte de collecte trop puissant</strong> : alors que la passerelle doit seulement lire les états de l'automate, le compte peut aussi modifier des paramètres de cycle (prouvé sur simulateur). Risques sur la qualité, la cadence et la fiabilité des données de l'IA. <strong>Contrôle proposé</strong> : retirer le droit d'écriture (moindre privilège), puis vérifier sur simulateur qu'une écriture est refusée et que la lecture fonctionne toujours.</li>
+                </ul>
+                <p>Pour chaque constat : la pièce qui le prouve, les conditions d'exploitation, les conséquences, la priorité, le contrôle et le niveau de confiance (par exemple, une preuve obtenue sur simulateur et non sur le site).</p>
+            </div>
+
+            <div class="card block">
+                <h2 class="sub-title">Conclusion</h2>
+                <p>Après lecture des essais de l'IA de maintenance prédictive au regard des critères attendus, l'équipe a rendu un avis <strong>« go sous conditions »</strong> : la mise en service reste possible une fois les comptes corrigés et les incertitudes levées auprès de la DSI, de l'intégrateur et du fournisseur.</p>
+                <p>Le résumé en une phrase : le local est observé, tout ce qui sort vers l'extérieur est seulement prévu ou déclaré, et le vrai point chaud est la session du technicien qui entre par une connexion sortante.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-name">Axel Girard · Cyberfolio</p>
+        <ul class="footer-links">
+            <li>
+                <a href="../assets/cv/axel-girard-cv.pdf" download>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    CV
+                </a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/axel-girard-8a5546387" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="10" width="2.4" height="7.5" fill="currentColor"/><circle cx="7.7" cy="7.2" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3.1 1.2 3.1 3.6v4.1h-2.4v-3.7c0-1.1-.5-1.8-1.5-1.8s-1.7.7-1.7 1.8v3.7h-2.4z" fill="currentColor"/></svg>
+                    LinkedIn
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/Crousti-Bats" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>
+                    GitHub
+                </a>
+            </li>
+            <li>
+                <a href="mailto:axelgirard@gmail.com">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    Contact
+                </a>
+            </li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

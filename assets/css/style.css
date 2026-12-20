@@ -372,6 +372,7 @@ p {
 
 .footer-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     margin: 0;
     padding: 0;
@@ -1004,4 +1005,111 @@ p {
         animation-iteration-count: 1 !important;
         transition: none !important;
     }
+}
+
+/* --- Disponibilité (alternance) et expérience ----------------------------- */
+
+.availability {
+    display: grid;
+    gap: 0.3rem;
+    margin-bottom: 1.75rem;
+    padding: 1rem 1.2rem;
+    --c: rgba(255, 196, 0, 0.55);
+    border-color: rgba(255, 196, 0, 0.28);
+}
+
+.availability p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.availability strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.availability .availability-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--yellow);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.availability .availability-zone {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+
+.xp > * + * {
+    margin-top: 1.25rem;
+}
+
+.xp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.xp-head .label {
+    margin-bottom: 0.35rem;
+    color: var(--accent-light);
+}
+
+.js [data-reveal].is-revealed > :nth-child(10) { animation-delay: 0.72s; }
+.js [data-reveal].is-revealed > :nth-child(11) { animation-delay: 0.8s; }
+.js [data-reveal].is-revealed > :nth-child(12) { animation-delay: 0.88s; }
+.js [data-reveal].is-revealed > :nth-child(13) { animation-delay: 0.96s; }
+.js [data-reveal].is-revealed > :nth-child(14) { animation-delay: 1.04s; }
+.js [data-reveal].is-revealed > :nth-child(15) { animation-delay: 1.12s; }
+
+.availability .led {
+    margin-right: 0;
+    background: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(255, 196, 0, 0.2), 0 0 12px var(--yellow);
+}
+
+.xp-head .meta--plain {
+    margin-top: 0;
+}
+
+/* Bloc de code */
+.code {
+    overflow-x: auto;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    background: var(--bg-deep);
+    color: var(--accent-light);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.block .code code {
+    font-size: inherit;
+}
+.js [data-reveal].is-revealed > :nth-child(16) { animation-delay: 1.2s; }
+
+/* Figure (schéma) */
+.figure {
+    margin: 1.25rem 0;
+}
+
+.figure img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.figure figcaption {
+    margin-top: 0.6rem;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
 }

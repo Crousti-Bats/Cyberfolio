@@ -25,6 +25,8 @@ pages/projet-devsecops.html
 pages/projet-osint.html
 pages/projet-retro-conception.html
 pages/projet-chat-chiffre.html
+pages/projet-centreon.html
+pages/projet-cyberindus.html
 assets/css/style.css        Feuille de style unique
 assets/js/hibp.js           Vérificateur Pwned Passwords
 assets/img/  assets/cv/

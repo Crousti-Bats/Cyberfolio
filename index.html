@@ -8,7 +8,7 @@
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#070914">
-    <meta name="description" content="Portfolio d'Axel Girard : Projets en Cybersécurité et Développement. Étudiant à Guardia Cybersecurity School.">
+    <meta name="description" content="Portfolio d'Axel Girard, étudiant en 2e année de Bachelor Cybersécurité à Guardia : expérience réseau (Cisco, Fortinet, VPN IPsec) et projets. Recherche une alternance en administration réseau dès juillet 2027.">
 
     <link rel="icon" href="assets/img/favicon.png" type="image/png">
     <link rel="stylesheet" href="assets/css/style.css">
@@ -29,6 +29,7 @@
         </a>
         <ul class="nav-links">
             <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#experience">Expérience</a></li>
             <li><a href="#competences">Compétences</a></li>
             <li><a href="#projets">Projets</a></li>
         </ul>
@@ -47,20 +48,28 @@
                 <h1 class="hero-title">Axel Girard</h1>
                 <p class="lead">Cybersécurité et Développement : Construire un avenir numérique sécurisé.</p>
 
+                <div class="availability frame">
+                    <p class="availability-title"><span class="led" aria-hidden="true"></span>Recherche alternance · administration réseau</p>
+                    <p>1 an à partir de <strong>juillet 2027</strong> · rythme 2 semaines en entreprise, 1 semaine à l'école</p>
+                    <p class="availability-zone">Lyon · Paris · Marseille · Grenoble · Toulon · Nice</p>
+                </div>
+
                 <dl class="id-data">
                     <dt>Statut</dt>
-                    <dd>Étudiant · 1<sup>re</sup> année</dd>
+                    <dd>Étudiant · 2<sup>e</sup> année</dd>
                     <dt>Formation</dt>
-                    <dd><a href="https://guardia.school/" target="_blank" rel="noopener noreferrer">Guardia Cybersecurity School</a></dd>
-                    <dt>Spécialité</dt>
-                    <dd>Cybersécurité</dd>
+                    <dd>Bachelor Cybersécurité · <a href="https://guardia.school/" target="_blank" rel="noopener noreferrer">Guardia</a> (Lyon)</dd>
+                    <dt>Expérience</dt>
+                    <dd>Stage réseau · DEEP (Luxembourg)</dd>
+                    <dt>Certification</dt>
+                    <dd>Cisco Black Belt Networking</dd>
                 </dl>
 
                 <div class="report">
                     <h2 class="label">Mon Profil</h2>
                     <p>
-                        Actuellement en première année de formation en informatique à <a href="https://guardia.school/" target="_blank" rel="noopener noreferrer">Guardia Cybersecurity School</a>, je me passionne pour la <strong>Cybersécurité</strong>.
-                        Ce portfolio reflète mes premières expériences et ma motivation à acquérir des compétences solides en programmation et en sécurisation des systèmes.
+                        Actuellement en 2<sup>e</sup> année de Bachelor Cybersécurité à <a href="https://guardia.school/" target="_blank" rel="noopener noreferrer">Guardia</a> (Lyon), j'ai 19 ans et une première expérience en <strong>ingénierie réseau chez DEEP</strong> (Cisco, Fortinet, VPN IPsec), axée sur le hardening et les bonnes pratiques de sécurité (CIS).
+                        Rigoureux et curieux, je recherche une <strong>alternance en administration réseau</strong> à partir de juillet 2027.
                     </p>
                 </div>
 
@@ -72,37 +81,84 @@
         </div>
     </section>
 
+    <section id="experience" class="section">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">Historique · 1 mission</p>
+                <h2 class="section-title">Expérience</h2>
+            </header>
+
+            <div data-reveal>
+                <article class="xp block frame">
+                    <div class="xp-head">
+                        <div>
+                            <p class="label">Stage · stagiaire ingénieur réseau</p>
+                            <h3 class="project-title">DEEP (POST Luxembourg) · Équipe Réseau</h3>
+                        </div>
+                        <p class="meta meta--plain">Mai – juillet 2026 · 8 semaines</p>
+                    </div>
+                    <p>DEEP est la marque ICT et cybersécurité du groupe POST Luxembourg. J'ai intégré l'équipe Réseau, composée d'ingénieurs certifiés CCIE et CCNP, entre laboratoires, projets d'intégration et interventions chez les clients.</p>
+                    <ul class="list">
+                        <li>Déploiement d'un <strong>cluster Fortinet HA actif/passif</strong> (FortiGate) assurant la continuité de service, durci selon les best practices constructeur</li>
+                        <li>Reconfiguration et durcissement de <strong>7 commutateurs Cisco Catalyst 4500</strong> selon le CIS Framework</li>
+                        <li>Mise en service d'un <strong>tunnel VPN IPsec</strong> après troubleshooting d'une erreur de phase 1</li>
+                        <li>Remise en conformité d'un pare-feu après <strong>audit de sécurité</strong></li>
+                        <li>Laboratoires Cisco : VLAN, Spanning Tree, trunk 802.1Q, OSPF, EIGRP, VRF, EtherChannel, stacking, SSH restreint par ACL sur le VLAN de management</li>
+                        <li>Installation d'équipements Cisco sur site chez un client du secteur aérien</li>
+                        <li>Découverte de l'Infrastructure as Code (Azure, Terraform) et de la virtualisation Proxmox</li>
+                    </ul>
+                    <div>
+                        <p class="label">Problèmes résolus</p>
+                        <ul class="list">
+                            <li><strong>Split-brain du cluster Fortinet</strong> pendant une mise à jour en HA : récupération d'un pare-feu par TFTP et ouverture d'un ticket chez Fortinet.</li>
+                            <li><strong>VPN IPsec bloqué en phase 1</strong> : une IP virtuelle renvoyait le trafic vers un autre pare-feu ; corrigé, tunnel opérationnel.</li>
+                        </ul>
+                    </div>
+                    <p class="meta">Certification Cisco Black Belt Networking obtenue · appréciation du tuteur : très satisfaisant</p>
+                    <ul class="tags">
+                        <li class="tag">Fortinet</li>
+                        <li class="tag">Cisco</li>
+                        <li class="tag">VPN IPsec</li>
+                        <li class="tag">CIS Benchmarks</li>
+                        <li class="tag">Hardening</li>
+                        <li class="tag">Cisco Black Belt</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <section id="competences" class="section">
         <div class="container">
             <header class="section-head">
-                <p class="eyebrow">Analyse · 9 compétences détectées</p>
+                <p class="eyebrow">Analyse · 16 compétences détectées</p>
                 <h2 class="section-title">Compétences</h2>
             </header>
 
             <ul class="skills" data-reveal>
                 <li class="skill frame">
-                    <span class="skill-cat">Programmation</span>
-                    <span class="skill-name">Python</span>
+                    <span class="skill-cat">Administration réseau</span>
+                    <span class="skill-name">Cisco</span>
                     <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
-                    <p class="skill-desc">Développement backend et scripts</p>
+                    <p class="skill-desc">VLAN, STP, OSPF, EIGRP, VRF, EtherChannel, stacking, durcissement de Catalyst 4500</p>
                 </li>
                 <li class="skill frame">
-                    <span class="skill-cat">Frontend</span>
-                    <span class="skill-name">HTML/CSS</span>
+                    <span class="skill-cat">Sécurité réseau</span>
+                    <span class="skill-name">Fortinet</span>
                     <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
-                    <p class="skill-desc">Création de pages web responsives</p>
+                    <p class="skill-desc">Cluster HA actif/passif, VPN IPsec, recovery TFTP, remise en conformité après audit</p>
                 </li>
                 <li class="skill frame">
-                    <span class="skill-cat">Base de données</span>
-                    <span class="skill-name">MySQL</span>
+                    <span class="skill-cat">Sécurité réseau</span>
+                    <span class="skill-name">VPN IPsec</span>
                     <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
-                    <p class="skill-desc">Gestion de bases de données</p>
+                    <p class="skill-desc">Configuration et troubleshooting (DH, chiffrement fort)</p>
                 </li>
                 <li class="skill frame">
-                    <span class="skill-cat">Outils</span>
-                    <span class="skill-name">GitHub</span>
+                    <span class="skill-cat">Cybersécurité</span>
+                    <span class="skill-name">Hardening &amp; CIS</span>
                     <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
-                    <p class="skill-desc">Gestion de versions</p>
+                    <p class="skill-desc">CIS Benchmarks, best practices constructeur (Cisco, Fortinet)</p>
                 </li>
                 <li class="skill frame">
                     <span class="skill-cat">Administration système</span>
@@ -123,16 +179,58 @@
                     <p class="skill-desc">Réservations, options</p>
                 </li>
                 <li class="skill frame">
+                    <span class="skill-cat">Supervision</span>
+                    <span class="skill-name">Centreon</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Supervision distribuée (Central + collecteur), SNMP, NRPE, sondes personnalisées</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Sécurité réseau</span>
+                    <span class="skill-name">Proxy &amp; SIEM</span>
+                    <span class="skill-level"><span class="meter meter--1" aria-hidden="true"><i></i><i></i><i></i></span>Débutant</span>
+                    <p class="skill-desc">Proxy SSL, reverse proxy, analyse de vulnérabilités, SIEM Wazuh</p>
+                </li>
+                <li class="skill frame">
                     <span class="skill-cat">Administration système</span>
                     <span class="skill-name">Linux Administration</span>
                     <span class="skill-level"><span class="meter meter--1" aria-hidden="true"><i></i><i></i><i></i></span>Débutant</span>
                     <p class="skill-desc">Installation, configuration, et gestion des serveurs Linux (AlmaLinux/Ubuntu)</p>
                 </li>
                 <li class="skill frame">
-                    <span class="skill-cat">Cybersécurité</span>
-                    <span class="skill-name">Sécurité Réseau</span>
+                    <span class="skill-cat">Programmation</span>
+                    <span class="skill-name">Python</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Développement backend et scripts</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Développement sécurisé</span>
+                    <span class="skill-name">OWASP</span>
                     <span class="skill-level"><span class="meter meter--1" aria-hidden="true"><i></i><i></i><i></i></span>Débutant</span>
-                    <p class="skill-desc">Analyse des vulnérabilités, déploiement SIEM (Wazuh), filtrage Proxy SSL</p>
+                    <p class="skill-desc">Bonnes pratiques de sécurité applicative</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Frontend</span>
+                    <span class="skill-name">HTML/CSS</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Création de pages web responsives</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Base de données</span>
+                    <span class="skill-name">MySQL</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Gestion de bases de données</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Outils</span>
+                    <span class="skill-name">Git / GitHub</span>
+                    <span class="skill-level"><span class="meter meter--2" aria-hidden="true"><i></i><i></i><i></i></span>Intermédiaire</span>
+                    <p class="skill-desc">Gestion de versions, CI/CD avec GitHub Actions</p>
+                </li>
+                <li class="skill frame">
+                    <span class="skill-cat">Cloud &amp; virtualisation</span>
+                    <span class="skill-name">Docker, Proxmox, Azure, Terraform</span>
+                    <span class="skill-level"><span class="meter meter--1" aria-hidden="true"><i></i><i></i><i></i></span>Débutant</span>
+                    <p class="skill-desc">Notions : conteneurs, hyperviseur, cloud, infrastructure as code et Ansible</p>
                 </li>
             </ul>
         </div>
@@ -141,7 +239,7 @@
     <section id="projets" class="section">
         <div class="container">
             <header class="section-head">
-                <p class="eyebrow">Réalisations · 6 dossiers</p>
+                <p class="eyebrow">Réalisations · 8 dossiers</p>
                 <h2 class="section-title">Mes Projets</h2>
             </header>
 
@@ -258,6 +356,42 @@
                         <span class="project-cta" aria-hidden="true">Ouvrir le dossier →</span>
                     </p>
                 </article>
+                <article class="project frame">
+                    <p class="label">Dossier 07</p>
+                    <h3 class="project-title"><a href="pages/projet-centreon.html">Supervision Centreon distribuée</a></h3>
+                    <p class="project-desc">Supervision centralisée de deux zones réseau séparées par un pare-feu OPNsense : serveur Central, collecteur, SNMP et NRPE, sonde personnalisée, authentification Active Directory et ajout d'hôtes automatisé (CSV, Ansible).</p>
+                    <div>
+                        <p class="label">Technologies :</p>
+                        <ul class="tags">
+                            <li class="tag">Centreon</li>
+                            <li class="tag">SNMP / NRPE</li>
+                            <li class="tag">OPNsense</li>
+                            <li class="tag">Ansible</li>
+                        </ul>
+                    </div>
+                    <p class="meta">
+                        <span>Novembre – décembre 2026</span>
+                        <span class="project-cta" aria-hidden="true">Ouvrir le dossier →</span>
+                    </p>
+                </article>
+                <article class="project frame">
+                    <p class="label">Dossier 08</p>
+                    <h3 class="project-title"><a href="pages/projet-cyberindus.html">Cybersécurité industrielle : projet M7</a></h3>
+                    <p class="project-desc">Étude de sécurité d'une cellule de production connectée : schéma d'architecture OT / IT / cloud, analyse de la télémaintenance via bastion, comptes à risque et avis « go sous conditions ».</p>
+                    <div>
+                        <p class="label">Technologies :</p>
+                        <ul class="tags">
+                            <li class="tag">OT / IIoT</li>
+                            <li class="tag">Architecture</li>
+                            <li class="tag">Analyse de risques</li>
+                            <li class="tag">Moindre privilège</li>
+                        </ul>
+                    </div>
+                    <p class="meta">
+                        <span>Du <time datetime="2026-10-05">05/10/2026</time> au <time datetime="2026-10-09">09/10/2026</time></span>
+                        <span class="project-cta" aria-hidden="true">Ouvrir le dossier →</span>
+                    </p>
+                </article>
             </div>
         </div>
     </section>
@@ -277,6 +411,18 @@
                 <a href="https://www.linkedin.com/in/axel-girard-8a5546387" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="10" width="2.4" height="7.5" fill="currentColor"/><circle cx="7.7" cy="7.2" r="1.4" fill="currentColor"/><path d="M11.5 10h2.3v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3.1 1.2 3.1 3.6v4.1h-2.4v-3.7c0-1.1-.5-1.8-1.5-1.8s-1.7.7-1.7 1.8v3.7h-2.4z" fill="currentColor"/></svg>
                     LinkedIn
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/Crousti-Bats" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>
+                    GitHub
+                </a>
+            </li>
+            <li>
+                <a href="mailto:axelgirard@gmail.com">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    Contact
                 </a>
             </li>
         </ul>
